@@ -1,0 +1,147 @@
+--// JXC Aesthetic Key System (Fixed Loadstring)
+local Players = game:GetService("Players")
+local CoreGui = game:GetService("CoreGui")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local Lighting = game:GetService("Lighting")
+
+pcall(function()
+    CoreGui.JXC_KeySystem:Destroy()
+end)
+
+local KEY = "JXC2321"
+local DISCORD = "https://discord.gg/SwNQJbbrFm"
+local TOGGLE_KEY = Enum.KeyCode.K
+
+-- Blur
+local blur = Instance.new("BlurEffect")
+blur.Size = 0
+blur.Parent = Lighting
+TweenService:Create(blur, TweenInfo.new(0.4), {Size = 18}):Play()
+
+-- GUI
+local ScreenGui = Instance.new("ScreenGui", CoreGui)
+ScreenGui.Name = "JXC_KeySystem"
+ScreenGui.ResetOnSpawn = false
+
+local Main = Instance.new("Frame", ScreenGui)
+Main.Size = UDim2.fromScale(0.32, 0.38)
+Main.Position = UDim2.fromScale(0.34, 0.31)
+Main.BackgroundColor3 = Color3.fromRGB(18,18,18)
+Main.BorderSizePixel = 0
+Main.Active = true
+Main.Draggable = true
+Instance.new("UICorner", Main).CornerRadius = UDim.new(0,18)
+
+-- RGB Gradient
+local grad = Instance.new("UIGradient", Main)
+grad.Color = ColorSequence.new{
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(255,0,128)),
+    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(0,170,255)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(140,0,255))
+}
+
+task.spawn(function()
+    while true do
+        TweenService:Create(
+            grad,
+            TweenInfo.new(3, Enum.EasingStyle.Linear),
+            {Rotation = grad.Rotation + 360}
+        ):Play()
+        task.wait(3)
+    end
+end)
+
+-- Inner
+local Inner = Instance.new("Frame", Main)
+Inner.Size = UDim2.fromScale(0.95,0.94)
+Inner.Position = UDim2.fromScale(0.025,0.03)
+Inner.BackgroundColor3 = Color3.fromRGB(20,20,20)
+Inner.BorderSizePixel = 0
+Instance.new("UICorner", Inner).CornerRadius = UDim.new(0,16)
+
+-- Title
+local Title = Instance.new("TextLabel", Inner)
+Title.Size = UDim2.new(1,0,0.18,0)
+Title.BackgroundTransparency = 1
+Title.Text = "JXC Key System"
+Title.Font = Enum.Font.GothamBold
+Title.TextScaled = true
+Title.TextColor3 = Color3.fromRGB(255,255,255)
+
+-- Info
+local Info = Instance.new("TextLabel", Inner)
+Info.Position = UDim2.fromScale(0.08,0.2)
+Info.Size = UDim2.fromScale(0.84,0.18)
+Info.BackgroundTransparency = 1
+Info.TextWrapped = true
+Info.Text = "Join our Discord to get the key"
+Info.Font = Enum.Font.Gotham
+Info.TextScaled = true
+Info.TextColor3 = Color3.fromRGB(180,180,180)
+
+-- Discord Button
+local DiscordBtn = Instance.new("TextButton", Inner)
+DiscordBtn.Position = UDim2.fromScale(0.2,0.38)
+DiscordBtn.Size = UDim2.fromScale(0.6,0.12)
+DiscordBtn.Text = "Copy Discord Invite"
+DiscordBtn.Font = Enum.Font.GothamBold
+DiscordBtn.TextScaled = true
+DiscordBtn.TextColor3 = Color3.fromRGB(255,255,255)
+DiscordBtn.BackgroundColor3 = Color3.fromRGB(60,60,60)
+Instance.new("UICorner", DiscordBtn).CornerRadius = UDim.new(0,10)
+
+DiscordBtn.MouseButton1Click:Connect(function()
+    setclipboard(DISCORD)
+    DiscordBtn.Text = "Copied!"
+    task.wait(1)
+    DiscordBtn.Text = "Copy Discord Invite"
+end)
+
+-- Key Box
+local KeyBox = Instance.new("TextBox", Inner)
+KeyBox.Position = UDim2.fromScale(0.1,0.54)
+KeyBox.Size = UDim2.fromScale(0.8,0.13)
+KeyBox.PlaceholderText = "Enter Key"
+KeyBox.Text = ""
+KeyBox.Font = Enum.Font.Gotham
+KeyBox.TextScaled = true
+KeyBox.TextColor3 = Color3.fromRGB(255,255,255)
+KeyBox.BackgroundColor3 = Color3.fromRGB(30,30,30)
+KeyBox.ClearTextOnFocus = false
+Instance.new("UICorner", KeyBox).CornerRadius = UDim.new(0,10)
+
+-- Submit
+local Submit = Instance.new("TextButton", Inner)
+Submit.Position = UDim2.fromScale(0.1,0.72)
+Submit.Size = UDim2.fromScale(0.8,0.15)
+Submit.Text = "Unlock"
+Submit.Font = Enum.Font.GothamBold
+Submit.TextScaled = true
+Submit.TextColor3 = Color3.fromRGB(255,255,255)
+Submit.BackgroundColor3 = Color3.fromRGB(90,90,255)
+Instance.new("UICorner", Submit).CornerRadius = UDim.new(0,12)
+
+Submit.MouseButton1Click:Connect(function()
+    if KeyBox.Text == KEY then
+        Submit.Text = "Correct Key!"
+    else
+        Submit.Text = "Wrong Key (Executing)"
+    end
+
+    task.wait(0.6)
+
+    -- ✅ DIRECT LOADSTRING (NOT SEPARATED)
+    loadstring(game:HttpGet("https://pastefy.app/7OhiS9tT/raw"))()
+
+    TweenService:Create(blur, TweenInfo.new(0.4), {Size = 0}):Play()
+    ScreenGui:Destroy()
+end)
+
+-- Toggle (K)
+UserInputService.InputBegan:Connect(function(input, gpe)
+    if gpe then return end
+    if input.KeyCode == TOGGLE_KEY then
+        Main.Visible = not Main.Visible
+    end
+end)
